@@ -14,28 +14,16 @@ value class Cars(private val list: PersistentList<Car>): Iterable<Car> {
 
     fun isEmpty(): Boolean = list.isEmpty()
 
-    val firstNumber: Int
-        get() = list.first().number
+    val lastIndex: Int
+        get() = list.lastIndex
 
-    val lastNumber: Int
-        get() = list.last().number
+    operator fun get(index: Int): Car = list[index]
 
-    private fun index(carNumber: Int): Int = carNumber - firstNumber
+    fun indexOfNumber(number: Int): Int = list.indexOfFirst { it.number == number }
 
-    fun get(carNumber: Int): Car? {
-        val index = index(carNumber)
-        if (index < 0) return null
-        return list[index]
+    fun withNewCarPosition(carIndex: Int, carPosition: CarPosition): Cars {
+        return Cars(list.replacingAt(carIndex, get(carIndex).copy(position = carPosition)))
     }
 
-    fun withNewCarPosition(carNumber: Int, carPosition: CarPosition): Cars {
-        val builder = list.builder()
-        val index = index(carNumber)
-        builder[index] = list[index].copy(position = carPosition)
-        return Cars(builder.build())
-    }
-
-    fun removeCar(carNumber: Int): Cars {
-        return Cars(list.removeAt(index(carNumber)))
-    }
+    fun removeAt(position: Int): Cars = Cars(list.removingAt(position))
 }
