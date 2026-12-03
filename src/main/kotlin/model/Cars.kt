@@ -21,9 +21,7 @@ value class Cars(private val list: PersistentList<Car>): Iterable<Car> {
 
 
     fun withNewCarPosition(carIndex: Int, carPosition: CarPosition): Cars {
-        val builder = list.builder()
-        builder[carIndex] = get(carIndex).copy(position = carPosition)
-        return Cars(builder.build())
+        return Cars(list.replacingAt(carIndex, get(carIndex).copy(position = carPosition)))
     }
 
     fun removeAt(position: Int): Cars = Cars(list.removingAt(position))

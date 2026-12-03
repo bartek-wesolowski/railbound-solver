@@ -120,12 +120,17 @@ class Solver {
     }
 
     private fun SolverState.nextStates(hasToggleableForks: Boolean): List<SolverState> {
-        val carPositions = activeCars.map { Position(it.row, it.column) }
+        val occupiedEnterTiles = if (enterTiles.isEmpty()) {
+            enterTiles
+        } else {
+            val carPositions = activeCars.map { it.position.asPosition() }
+            enterTiles.filterKeys { it in carPositions }
+        }
         var partialStates = getMoves(
             partialState = PartialSolverState(
                 state = this,
                 actions = listOf(),
-                enterTiles = enterTiles.filterKeys { it in carPositions },
+                enterTiles = occupiedEnterTiles,
             ),
             carIndex = 0
         )
