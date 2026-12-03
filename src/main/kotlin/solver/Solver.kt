@@ -45,24 +45,35 @@ import java.util.EnumSet
 
 class Solver {
     fun findSolutions(level: Level): Set<Board> {
+        val solutions = mutableSetOf<Board>()
+        visitSolutions(level) { solutions.add(it) }
+        return solutions
+    }
+
+    /** Returns the first valid board in depth-first search order, or null if none exists. */
+    fun findFirstSolution(level: Level): Board? {
+        visitSolutions(level) { return it }
+        return null
+    }
+
+    private inline fun visitSolutions(level: Level, visit: (Board) -> Unit) {
         val initialState = level.initialState()
         val routePruner = RoutePruner(level.board)
-        if (!routePruner.hasEnoughTrack(initialState)) return emptySet()
+        if (!routePruner.hasEnoughTrack(initialState)) return
+
         val statesToCheck = arrayListOf(initialState)
         val firstMoves = ArrayList<PartialSolverState>()
         val nextMoves = ArrayList<PartialSolverState>()
-        val solutions = mutableSetOf<Board>()
         while (statesToCheck.isNotEmpty()) {
             val state = statesToCheck.removeLast()
             if (state.activeCars.isEmpty()) {
                 if (state.board.isAllPlatformsEmpty()) {
-                    solutions.add(level.board.merge(state.board))
+                    visit(level.board.merge(state.board))
                 }
                 continue
             }
             state.addNextStates(level.board.hasToggleableForks, statesToCheck, firstMoves, nextMoves, routePruner)
         }
-        return solutions
     }
 
     fun getSolverStates(level: Level): Sequence<SolverState> = sequence {

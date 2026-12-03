@@ -10,6 +10,7 @@ import model.Color.ORANGE
 import model.Direction.LEFT
 import model.Direction.RIGHT
 import model.Level
+import model.Levels
 import model.Tile.BaseHorizontalTrack.FixedHorizontalTrack
 import model.Tile.BaseHorizontalTrack.HorizontalBarrier
 import model.Tile.BaseHorizontalTrack.HorizontalStop
@@ -18,6 +19,7 @@ import model.Tile.Empty
 import model.Tile.EndingTrack
 import model.Tile.Platform.UpPlatform
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -34,6 +36,18 @@ class SolverRulesTest {
 
         assertEquals(setOf(solution), solver.findSolutions(level))
         assertTrue(solver.findSolutions(level.copy(tracks = 0)).isEmpty())
+        assertNull(solver.findFirstSolution(level.copy(tracks = 0)))
+    }
+
+    @Test
+    fun returnsTheFirstValidBoardInSearchOrder() {
+        val level = Levels.World1.level1_13A
+        val firstCompletedState = solver.getSolverStates(level).first {
+            it.activeCars.isEmpty() && it.board.isAllPlatformsEmpty()
+        }
+
+        assertTrue(solver.findSolutions(level).size > 1)
+        assertEquals(level.board.merge(firstCompletedState.board), solver.findFirstSolution(level))
     }
 
     @Test
@@ -81,7 +95,10 @@ class SolverRulesTest {
         }
         val level = Level("Passenger pickup", matchingStop, RED, cars, tracks = 0)
 
+        val missingPassenger = level.copy(board = unmatchedStop)
         assertEquals(setOf(matchingStop), solver.findSolutions(level))
-        assertTrue(solver.findSolutions(level.copy(board = unmatchedStop)).isEmpty())
+        assertTrue(solver.findSolutions(missingPassenger).isEmpty())
+        assertEquals(matchingStop, solver.findFirstSolution(level))
+        assertNull(solver.findFirstSolution(missingPassenger))
     }
 }
