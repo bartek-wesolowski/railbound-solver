@@ -6,10 +6,12 @@ import model.Car
 import model.CarColor.RED
 import model.CarPosition
 import model.Cars
+import model.Color.ORANGE
 import model.Direction.LEFT
 import model.Direction.RIGHT
 import model.Level
 import model.Tile.BaseHorizontalTrack.FixedHorizontalTrack
+import model.Tile.BaseHorizontalTrack.HorizontalBarrier
 import model.Tile.BaseHorizontalTrack.HorizontalStop
 import model.Tile.BaseHorizontalTrack.HorizontalTrack
 import model.Tile.Empty
@@ -51,6 +53,17 @@ class SolverRulesTest {
         val board = buildBoard { row(FixedHorizontalTrack, FixedHorizontalTrack, FixedHorizontalTrack, EndingTrack) }
         val cars = Cars(Car(1, CarPosition(0, 0, RIGHT)), Car(2, CarPosition(0, secondCarColumn, LEFT)))
         val level = Level("Head-on collision", board, RED, cars, tracks = 0)
+
+        assertEquals(cars, solver.getSolverStates(level).single().activeCars)
+    }
+
+    @Test
+    fun rejectsCollisionsWithCarsWaitingAtClosedBarriers() {
+        val board = buildBoard {
+            row(FixedHorizontalTrack, FixedHorizontalTrack, HorizontalBarrier(ORANGE, open = false), EndingTrack)
+        }
+        val cars = Cars(Car(1, CarPosition(0, 0, RIGHT)), Car(2, CarPosition(0, 1, RIGHT)))
+        val level = Level("Closed barrier collision", board, RED, cars, tracks = 0)
 
         assertEquals(cars, solver.getSolverStates(level).single().activeCars)
     }

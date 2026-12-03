@@ -1,5 +1,6 @@
 package solver
 
+import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.PersistentSet
 import model.Board
 import model.Breadcrumb
@@ -15,7 +16,7 @@ data class SolverState(
     val activeCars: Cars,
     val tracks: Int,
     val expectedCar: Int,
-    val traverseDirections: Map<Position, EnumSet<Direction>>,
+    val traverseDirections: PersistentMap<Position, EnumSet<Direction>>,
     val enterTiles: Map<Position, Tile>,
     val getInProgress: GetInProgress,
     val toggledColors: EnumSet<Color>,

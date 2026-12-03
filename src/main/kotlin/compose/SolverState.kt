@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.collections.immutable.persistentHashMapOf
 import kotlinx.collections.immutable.persistentSetOf
 import model.CarColor
 import model.Color
@@ -48,7 +49,7 @@ private fun SolverStatePreview() {
             activeCars = level.cars,
             tracks = 1,
             expectedCar = 1,
-            traverseDirections = emptyMap(),
+            traverseDirections = persistentHashMapOf(),
             enterTiles = emptyMap(),
             getInProgress = GetInProgress(level.cars),
             toggledColors = EnumSet.noneOf(Color::class.java),
