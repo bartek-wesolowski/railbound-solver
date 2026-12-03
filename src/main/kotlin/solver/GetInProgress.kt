@@ -7,7 +7,7 @@ import model.Cars
 class GetInProgress private constructor(
     private val progress: Array<Int?>
 ) {
-    constructor(cars: Cars) : this(Array(cars.size) { null })
+    constructor(cars: Cars) : this(Array(cars.count { !it.isTrolley }) { null })
 
     operator fun get(carNumber: Int) = progress[carNumber - 1]
 
@@ -30,7 +30,7 @@ class GetInProgress private constructor(
             }
         }
         return if (newProgress.all { it == null }) {
-            EMPTY[progress.size - 1]
+            EMPTY.getOrNull(progress.lastIndex) ?: GetInProgress(newProgress)
         } else {
             GetInProgress(newProgress)
         }

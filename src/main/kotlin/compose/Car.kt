@@ -67,16 +67,17 @@ fun Car(
                 )
             }
             drawRect(
-                color = Color(color.color),
+                color = if (car.isTrolley) Color(0xFF536777) else Color(color.color),
                 topLeft = topLeft,
                 size = size
             )
         }
+        val label = if (car.isTrolley) "T" else car.number.toString()
         val text = when (car.direction) {
-            Direction.UP, -> "^\n${car.number}"
-            Direction.DOWN -> "${car.number}\nv"
-            Direction.LEFT -> "<${car.number}"
-            Direction.RIGHT -> "${car.number}>"
+            Direction.UP -> "^\n$label"
+            Direction.DOWN -> "$label\nv"
+            Direction.LEFT -> "<$label"
+            Direction.RIGHT -> "$label>"
         }
         Text(
             text = text,

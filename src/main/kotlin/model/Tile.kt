@@ -191,7 +191,7 @@ sealed class Tile(
 
             override fun getAction(board: Board, car: Car): Action? {
                 val platform = board.getPlatform(this)
-                return if (platform.number == car.number && platform.isFull) {
+                return if (!car.isTrolley && platform.number == car.number && platform.isFull) {
                     TakePassenger(car.number, board.getPlatformPosition(this))
                 } else {
                     null
@@ -295,7 +295,7 @@ sealed class Tile(
 
             override fun getAction(board: Board, car: Car): Action? {
                 val platform = board.getPlatform(this)
-                return if (platform.number == car.number && platform.isFull) {
+                return if (!car.isTrolley && platform.number == car.number && platform.isFull) {
                     TakePassenger(car.number, board.getPlatformPosition(this))
                 } else {
                     null

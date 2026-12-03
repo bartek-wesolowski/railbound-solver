@@ -12,9 +12,10 @@ class CarBreadcrumbs private constructor(
     constructor(cars: Cars, rows: Int, columns: Int) : this(
         columns,
         (rows * columns * directionCount + Long.SIZE_BITS - 1) / Long.SIZE_BITS,
-        arrayOfNulls(cars.size),
+        arrayOfNulls(cars.count { !it.isTrolley }),
     ) {
         for (car in cars) {
+            if (car.isTrolley) continue
             val bitIndex = bitIndex(car.position)
             breadcrumbs[car.number - 1] = LongArray(wordCount).apply {
                 this[bitIndex / Long.SIZE_BITS] = bitMask(bitIndex)

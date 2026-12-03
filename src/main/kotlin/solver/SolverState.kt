@@ -2,8 +2,10 @@ package solver
 
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.PersistentSet
+import kotlinx.collections.immutable.persistentSetOf
 import model.Board
 import model.Breadcrumb
+import model.CarPosition
 import model.Cars
 import model.Color
 import model.Direction
@@ -24,6 +26,7 @@ data class SolverState(
     val requiredTilesRemaining: PersistentSet<Position>,
     val breadcrumbs: PersistentSet<Breadcrumb>,
     val carBreadcrumbs: CarBreadcrumbs,
+    val blockedTrolleyEntries: PersistentSet<CarPosition> = persistentSetOf(),
 ) {
     fun createBreadcrumb() = Breadcrumb(activeCars, toggledColors, toggledForks, getInProgress)
 }

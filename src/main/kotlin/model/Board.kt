@@ -202,74 +202,36 @@ data class Board(
 
     fun isAllPlatformsEmpty(): Boolean = platforms.keys.all { !getPlatform(it).isFull }
 
-    fun tryInsert(row: Int, column: Int, tile: Tile, traverseDirections: Map<Position, EnumSet<Direction>>): List<Board> {
+    fun tryInsert(
+        row: Int,
+        column: Int,
+        tile: Tile,
+        traverseDirections: Map<Position, EnumSet<Direction>>,
+        deadEndConnection: Direction? = null,
+    ): List<Board> {
         if (row < 0 || row >= rows) return emptyList()
         if (column < 0 || column >= columns) return emptyList()
 
-        if (DOWN in tile.incomingDirections && row == 0) return emptyList()
-        if (UP in tile.incomingDirections && row == rows - 1) return emptyList()
-        if (RIGHT in tile.incomingDirections && column == 0) return emptyList()
-        if (LEFT in tile.incomingDirections && column == columns - 1) return emptyList()
-
-        var upTileModifications: List<Tile?> = listOfNullTile
-        if (DOWN in tile.incomingDirections && tiles[row - 1][column] != Empty) {
-            val upTile = tiles[row - 1][column]
-            if (UP !in upTile.incomingDirections) {
-                val tileTraverseDirections =
-                    traverseDirections.getOrDefault(Position(row - 1, column), noTraverseDirections)
-                val possibleModifications = (upTile as? ModifiableTile)?.getPossibleModifications(UP, tileTraverseDirections)
-                if (possibleModifications.isNullOrEmpty()) {
-                    return emptyList()
-                } else {
-                    upTileModifications = possibleModifications
-                }
+        fun neighborModifications(connection: Direction): List<Tile?> {
+            if (connection !in tile.incomingDirections) return listOfNullTile
+            val outgoing = connection.opposite()
+            val neighbor = CarPosition(row, column, outgoing).moveForward()
+            val allowsDeadEnd = connection == deadEndConnection
+            if (neighbor.row !in 0 until rows || neighbor.column !in 0 until columns) {
+                return if (allowsDeadEnd) listOfNullTile else emptyList()
             }
+            val neighborTile = this[neighbor.row, neighbor.column]
+            if (neighborTile == Empty || outgoing in neighborTile.incomingDirections) return listOfNullTile
+            val modifications = (neighborTile as? ModifiableTile)?.getPossibleModifications(
+                outgoing, traverseDirections.getOrDefault(neighbor.asPosition(), noTraverseDirections)
+            ).orEmpty()
+            return if (allowsDeadEnd) modifications + null else modifications
         }
 
-        var downTileModifications: List<Tile?> = listOfNullTile
-        if (UP in tile.incomingDirections && tiles[row + 1][column] != Empty) {
-            val downTile = tiles[row + 1][column]
-            if (DOWN !in downTile.incomingDirections) {
-                val tileTraverseDirections =
-                    traverseDirections.getOrDefault(Position(row + 1, column), noTraverseDirections)
-                val possibleModifications = (downTile as? ModifiableTile)?.getPossibleModifications(DOWN, tileTraverseDirections)
-                if (possibleModifications.isNullOrEmpty()) {
-                    return emptyList()
-                } else {
-                    downTileModifications = possibleModifications
-                }
-            }
-        }
-
-        var leftTileModifications: List<Tile?> = listOfNullTile
-        if (RIGHT in tile.incomingDirections && tiles[row][column - 1] != Empty) {
-            val leftTile = tiles[row][column - 1]
-            if (LEFT !in leftTile.incomingDirections) {
-                val tileTraverseDirections =
-                    traverseDirections.getOrDefault(Position(row, column - 1), noTraverseDirections)
-                val possibleModifications = (leftTile as? ModifiableTile)?.getPossibleModifications(LEFT, tileTraverseDirections)
-                if (possibleModifications.isNullOrEmpty()) {
-                    return emptyList()
-                } else {
-                    leftTileModifications = possibleModifications
-                }
-            }
-        }
-
-        var rightTileModifications: List<Tile?> = listOfNullTile
-        if (LEFT in tile.incomingDirections && tiles[row][column + 1] != Empty) {
-            val rightTile = tiles[row][column + 1]
-            if (RIGHT !in rightTile.incomingDirections) {
-                val tileTraverseDirections =
-                    traverseDirections.getOrDefault(Position(row, column + 1), noTraverseDirections)
-                val possibleModifications = (rightTile as? ModifiableTile)?.getPossibleModifications(RIGHT, tileTraverseDirections)
-                if (possibleModifications.isNullOrEmpty()) {
-                    return emptyList()
-                } else {
-                    rightTileModifications = possibleModifications
-                }
-            }
-        }
+        val upTileModifications = neighborModifications(DOWN).ifEmpty { return emptyList() }
+        val downTileModifications = neighborModifications(UP).ifEmpty { return emptyList() }
+        val leftTileModifications = neighborModifications(RIGHT).ifEmpty { return emptyList() }
+        val rightTileModifications = neighborModifications(LEFT).ifEmpty { return emptyList() }
 
         val totalModifications =
             upTileModifications.size * downTileModifications.size * leftTileModifications.size * rightTileModifications.size
@@ -319,7 +281,7 @@ data class Board(
             Row(Array(columns) { c ->
                 val thisTile = tiles[r][c]
                 val otherTile = other.tiles[r][c]
-                if (thisTile is Empty) {
+                if (thisTile is Empty || (thisTile is ModifiableTile && thisTile.matches(otherTile))) {
                     otherTile
                 } else {
                     thisTile

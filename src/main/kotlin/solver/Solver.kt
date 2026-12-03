@@ -64,15 +64,17 @@ class Solver {
         val statesToCheck = arrayListOf(initialState)
         val firstMoves = ArrayList<PartialSolverState>()
         val nextMoves = ArrayList<PartialSolverState>()
+        val visited = if (level.cars.any { it.isTrolley }) HashSet<SolverState>() else null
         while (statesToCheck.isNotEmpty()) {
             val state = statesToCheck.removeLast()
-            if (state.activeCars.isEmpty()) {
+            if (visited?.add(state) == false) continue
+            if (state.activeCars.none { !it.isTrolley }) {
                 if (state.board.isAllPlatformsEmpty()) {
                     visit(level.board.merge(state.board))
                 }
                 continue
             }
-            state.addNextStates(level.board.hasToggleableForks, statesToCheck, firstMoves, nextMoves, routePruner)
+            state.addNextStates(level.board.hasToggleableForks, visited != null, statesToCheck, firstMoves, nextMoves, routePruner)
         }
     }
 
@@ -80,11 +82,13 @@ class Solver {
         val statesToCheck = arrayListOf(level.initialState())
         val firstMoves = ArrayList<PartialSolverState>()
         val nextMoves = ArrayList<PartialSolverState>()
+        val visited = if (level.cars.any { it.isTrolley }) HashSet<SolverState>() else null
         while (statesToCheck.isNotEmpty()) {
             val state = statesToCheck.removeLast()
+            if (visited?.add(state) == false) continue
             yield(state)
-            if (!state.activeCars.isEmpty()) {
-                state.addNextStates(level.board.hasToggleableForks, statesToCheck, firstMoves, nextMoves)
+            if (state.activeCars.any { !it.isTrolley }) {
+                state.addNextStates(level.board.hasToggleableForks, visited != null, statesToCheck, firstMoves, nextMoves)
             }
         }
     }
@@ -106,6 +110,7 @@ class Solver {
 
     private fun SolverState.addNextStates(
         hasToggleableForks: Boolean,
+        hasTrolleys: Boolean,
         statesToCheck: ArrayList<SolverState>,
         firstMoves: ArrayList<PartialSolverState>,
         nextMoves: ArrayList<PartialSolverState>,
@@ -126,6 +131,7 @@ class Solver {
             carIndex = 0,
             moves = firstMoves,
             routePruner = routePruner,
+            hasTrolleys = hasTrolleys,
         )
         var partialStates = firstMoves
         var updatedPartialStates = nextMoves
@@ -139,7 +145,7 @@ class Solver {
                 } else {
                     remainingCars.indexOfNumber(car.number)
                 }
-                addMoves(partialState, adjustedCarIndex, updatedPartialStates, routePruner)
+                addMoves(partialState, adjustedCarIndex, updatedPartialStates, routePruner, hasTrolleys)
             }
             partialStates.clear()
             val previousMoves = partialStates
@@ -148,7 +154,11 @@ class Solver {
         }
         if (partialStates.isEmpty()) return
 
-        val nextBreadcrumbs = if (hasToggleableForks) breadcrumbs.adding(createBreadcrumb()) else breadcrumbs
+        val nextBreadcrumbs = if (hasToggleableForks && !hasTrolleys) {
+            breadcrumbs.adding(createBreadcrumb())
+        } else {
+            breadcrumbs
+        }
         for (partialState in partialStates) {
             val state = partialState.state
             if (state.tracks != tracks && routePruner?.hasEnoughTrack(state) == false) continue
@@ -156,7 +166,11 @@ class Solver {
             val getInProgress = state.getInProgress.update(actions)
             val toggledColors = state.toggledColors.withUpdatedToggledColors(actions)
             val toggledForks = state.toggledForks.withUpdatedToggledForks(actions)
-            val repeats = if (hasToggleableForks) {
+            val repeats = if (hasTrolleys) {
+                // A trolley can revisit its route with different gate states or different traffic.
+                // The search checks complete configurations for repeats in this case.
+                false
+            } else if (hasToggleableForks) {
                 Breadcrumb(state.activeCars, toggledColors, toggledForks, getInProgress) in breadcrumbs
             } else {
                 state.activeCars == activeCars && getInProgress == this.getInProgress &&
@@ -193,6 +207,16 @@ class Solver {
             // Cars that reached an ending track earlier in the tick are absent from remainingCars.
             while (activeCars[originalIndex].number != other.number) originalIndex++
             val initialOther = activeCars[originalIndex++]
+            if (car.isTrolley || other.isTrolley) {
+                val exit = board.tunnelExits[car.position]?.asPosition()
+                val otherExit = board.tunnelExits[initialOther.position]?.asPosition()
+                val destinationCell = destination.asPosition()
+                val otherCell = other.position.asPosition()
+                if (exit == otherCell || otherExit == destinationCell) return true
+                if (exit == initialOther.position.asPosition() && otherExit != null) return true
+                if (initialOther.position.asPosition() == destinationCell && car.position.asPosition() == otherCell) return true
+                continue
+            }
             val initialOtherTile = board[initialOther.row, initialOther.column]
             if (initialTile is Tunnel) {
                 if (initialOtherTile is Tunnel && initialTile.color == initialOtherTile.color) return true
@@ -253,22 +277,32 @@ class Solver {
         carIndex: Int,
         moves: ArrayList<PartialSolverState>,
         routePruner: RoutePruner?,
+        hasTrolleys: Boolean,
     ) {
         val state = partialState.state
         val car = state.activeCars[carIndex]
         val tileOnEntry = if (state.enterTiles.isEmpty()) null else state.enterTiles[car.position.asPosition()]
         val tile = tileOnEntry ?: state.board[car.row, car.column]
-        val destination = tile.getNextPosition(car, state.board.tunnelExits, state.getInProgress[car.number])
+        val boarding = if (car.isTrolley) null else state.getInProgress[car.number]
+        val destination = tile.getNextPosition(car, state.board.tunnelExits, boarding)
         val (row, column, direction) = destination
-        if (row !in 0 until state.board.rows || column !in 0 until state.board.columns) return
+        if (row !in 0 until state.board.rows || column !in 0 until state.board.columns) {
+            if (car.isTrolley) addStoppedTrolley(partialState, carIndex, car, moves)
+            return
+        }
         val changesPosition = car.position != destination
-        if (changesPosition && state.carBreadcrumbs.contains(car.number, destination)) return
+        if (!hasTrolleys && changesPosition && state.carBreadcrumbs.contains(car.number, destination)) return
 
         val newTile = state.board[row, column]
+        if (car.isTrolley && direction !in newTile.incomingDirections) {
+            // Later placements must preserve the disconnection that made this trolley stop.
+            val blockedEntry = destination.takeIf { newTile == Empty || newTile is ModifiableTile }
+            addStoppedTrolley(partialState, carIndex, car, moves, blockedEntry)
+        }
         if (newTile is Obstacle || newTile is Platform) return
         if (newTile is EndingTrack) {
             // A car disappears as soon as it finishes, so it cannot collide this tick.
-            if (direction in newTile.incomingDirections && state.expectedCar == car.number &&
+            if (!car.isTrolley && direction in newTile.incomingDirections && state.expectedCar == car.number &&
                 routePruner?.canFinishCar(car.number, state.board) != false
             ) {
                 moves.add(
@@ -284,15 +318,20 @@ class Solver {
         }
 
         val waitsAtBarrier = newTile is Barrier && !newTile.open
-        if (changesPosition && !waitsAtBarrier &&
+        if (!car.isTrolley && changesPosition && !waitsAtBarrier &&
             routePruner?.canMoveTo(car.number, destination, state.board) == false
         ) return
-        val finalPosition = if (waitsAtBarrier) car.position else destination
-        if (carIndex > 0 && hasCollision(state.activeCars, carIndex, car, finalPosition)) return
         if (waitsAtBarrier) {
-            if (direction in newTile.incomingDirections) moves.add(partialState)
+            if (direction in newTile.incomingDirections) {
+                if (car.isTrolley) {
+                    addStoppedTrolley(partialState, carIndex, car, moves)
+                } else if (!hasCollision(state.activeCars, carIndex, car, car.position)) {
+                    moves.add(partialState)
+                }
+            }
             return
         }
+        if (carIndex > 0 && hasCollision(state.activeCars, carIndex, car, destination)) return
 
         when (newTile) {
             Empty -> {
@@ -302,12 +341,13 @@ class Solver {
                 val isRequired = position in remaining
                 if (!isRequired && state.tracks <= remaining.size) return
 
+                val movedCar = car.copy(position = destination)
                 for (tileToInsert in availableTilesByDirection.getValue(direction)) {
-                    val boards = state.board.tryInsert(row, column, tileToInsert, state.traverseDirections)
+                    val boards = state.tryPlaceTrack(tileToInsert, movedCar)
                     if (boards.isEmpty()) continue
 
                     val activeCars = state.activeCars.withNewCarPosition(carIndex, destination)
-                    val carBreadcrumbs = state.carBreadcrumbs.plus(car.number, destination)
+                    val carBreadcrumbs = state.recordCarPosition(car, destination, hasTrolleys)
                     val traverseDirections = if (tileToInsert is VerticalTrack || tileToInsert is HorizontalTrack) {
                         state.traverseDirections.with(position, direction)
                     } else {
@@ -333,7 +373,7 @@ class Solver {
 
             is StraightTrack, is Turn, is Fork -> {
                 if (direction in newTile.incomingDirections) {
-                    if (newTile is Fork && partialState.isCarCycleOnFork(newTile, car.copy(position = destination))) {
+                    if (!hasTrolleys && newTile is Fork && partialState.isCarCycleOnFork(newTile, car.copy(position = destination))) {
                         return
                     }
                     val traverseDirections = if (newTile is VerticalTrack || newTile is HorizontalTrack) {
@@ -341,10 +381,9 @@ class Solver {
                     } else {
                         state.traverseDirections
                     }
-                    val carBreadcrumbs = if (newTile is ToggleableFork) {
-                        state.carBreadcrumbs.reset(car.number)
-                    } else {
-                        state.carBreadcrumbs.plus(car.number, destination)
+                    val carBreadcrumbs = when {
+                        !hasTrolleys && newTile is ToggleableFork -> state.carBreadcrumbs.reset(car.number)
+                        else -> state.recordCarPosition(car, destination, hasTrolleys)
                     }
                     val enterTiles = if (newTile is ToggleableFork) {
                         partialState.enterTiles + (destination.asPosition() to newTile)
@@ -376,11 +415,11 @@ class Solver {
                     if (modifications.isEmpty()) return
                     val movedCar = car.copy(position = destination)
                     for (modifiedTile in modifications) {
-                        if (partialState.isCarCycleOnFork(modifiedTile, movedCar)) continue
-                        val boards = state.board.tryInsert(row, column, modifiedTile, state.traverseDirections)
+                        if (!hasTrolleys && partialState.isCarCycleOnFork(modifiedTile, movedCar)) continue
+                        val boards = state.tryPlaceTrack(modifiedTile, movedCar)
                         if (boards.isEmpty()) continue
                         val activeCars = state.activeCars.withNewCarPosition(carIndex, destination)
-                        val carBreadcrumbs = state.carBreadcrumbs.plus(car.number, destination)
+                        val carBreadcrumbs = state.recordCarPosition(car, destination, hasTrolleys)
                         for (updatedBoard in boards) {
                             moves.add(
                                 partialState.copy(
@@ -401,7 +440,7 @@ class Solver {
                     partialState.copy(
                         state = state.copy(
                             activeCars = state.activeCars.withNewCarPosition(carIndex, destination),
-                            carBreadcrumbs = state.carBreadcrumbs.plus(car.number, destination),
+                            carBreadcrumbs = state.recordCarPosition(car, destination, hasTrolleys),
                         ),
                     ),
                 )
@@ -410,6 +449,42 @@ class Solver {
             Obstacle, is Platform, EndingTrack -> Unit
         }
     }
+
+    private fun SolverState.addStoppedTrolley(
+        partialState: PartialSolverState,
+        carIndex: Int,
+        car: Car,
+        moves: ArrayList<PartialSolverState>,
+        blockedEntry: CarPosition? = null,
+    ) {
+        val state = partialState.state
+        // A dead end at the far side of a tunnel leaves the trolley at its exit.
+        val stop = state.board.tunnelExits[car.position] ?: car.position
+        if (carIndex > 0 && hasCollision(state.activeCars, carIndex, car, stop)) return
+        val cars = if (stop == car.position) state.activeCars else state.activeCars.withNewCarPosition(carIndex, stop)
+        val blockedEntries = if (blockedEntry == null) {
+            state.blockedTrolleyEntries
+        } else {
+            state.blockedTrolleyEntries.adding(blockedEntry)
+        }
+        moves.add(partialState.copy(state = state.copy(activeCars = cars, blockedTrolleyEntries = blockedEntries)))
+    }
+
+    private fun SolverState.tryPlaceTrack(tile: Tile, movedCar: Car): List<Board> {
+        val deadEndConnection = if (movedCar.isTrolley) {
+            tile.getNextPosition(movedCar, emptyMap(), null).direction.opposite()
+        } else {
+            null
+        }
+        val boards = board.tryInsert(movedCar.row, movedCar.column, tile, traverseDirections, deadEndConnection)
+        if (blockedTrolleyEntries.isEmpty()) return boards
+        return boards.filter { updatedBoard ->
+            blockedTrolleyEntries.none { it.direction in updatedBoard[it.row, it.column].incomingDirections }
+        }
+    }
+
+    private fun SolverState.recordCarPosition(car: Car, destination: CarPosition, hasTrolleys: Boolean): CarBreadcrumbs =
+        if (hasTrolleys) carBreadcrumbs else carBreadcrumbs.plus(car.number, destination)
 
     private fun PersistentMap<Position, EnumSet<Direction>>.with(
         position: Position,

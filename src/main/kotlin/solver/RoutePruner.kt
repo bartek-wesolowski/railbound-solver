@@ -70,8 +70,8 @@ internal class RoutePruner(board: Board) {
         if (spareTracks >= maximumMandatoryCells) return true
 
         mandatoryCells.clear()
-        for (index in 0 until state.activeCars.size) {
-            val car = state.activeCars[index]
+        for (car in state.activeCars) {
+            if (car.isTrolley) continue
             val node = nodeIndex(car.row * columns + car.column, car.direction)
             exitRoutes.mandatory[node]?.let { mandatoryCells.or(it) }
             passengersWithMandatoryCells[node]?.forEach { passenger ->
