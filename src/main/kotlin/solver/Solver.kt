@@ -54,7 +54,7 @@ class Solver {
                 toggledForks = persistentSetOf(),
                 requiredTilesRemaining = level.board.requiredTiles,
                 breadcrumbs = persistentSetOf(),
-                carBreadcrumbs = CarBreadcrumbs(level.cars),
+                carBreadcrumbs = CarBreadcrumbs(level.cars, level.board.rows, level.board.columns),
             )
         )
         val solutions = mutableSetOf<Board>()
@@ -94,7 +94,7 @@ class Solver {
                 toggledForks = persistentSetOf(),
                 requiredTilesRemaining = level.board.requiredTiles,
                 breadcrumbs = persistentSetOf(),
-                carBreadcrumbs = CarBreadcrumbs(level.cars),
+                carBreadcrumbs = CarBreadcrumbs(level.cars, level.board.rows, level.board.columns),
             )
         )
         val solutions = mutableSetOf<Board>()

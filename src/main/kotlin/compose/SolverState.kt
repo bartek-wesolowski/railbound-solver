@@ -55,7 +55,7 @@ private fun SolverStatePreview() {
             toggledForks = persistentSetOf(),
             requiredTilesRemaining = persistentSetOf(),
             breadcrumbs = persistentSetOf(),
-            carBreadcrumbs = CarBreadcrumbs(level.cars),
+            carBreadcrumbs = CarBreadcrumbs(level.cars, level.board.rows, level.board.columns),
         ),
         carColor = CarColor.RED,
         tileSize = 100.dp
