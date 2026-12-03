@@ -26,5 +26,5 @@ value class Cars(private val list: PersistentList<Car>): Iterable<Car> {
         return Cars(builder.build())
     }
 
-    fun removeAt(position: Int): Cars = Cars(list.removeAt(position))
+    fun removeAt(position: Int): Cars = Cars(list.removingAt(position))
 }

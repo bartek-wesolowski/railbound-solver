@@ -147,7 +147,7 @@ class Solver {
                 toggledColors = state.toggledColors.withUpdatedToggledColors(partialState.actions),
                 toggledForks = state.toggledForks.withUpdatedToggledForks(partialState.actions),
                 breadcrumbs = if (hasToggleableForks) {
-                    state.breadcrumbs.add(createBreadcrumb())
+                    state.breadcrumbs.adding(createBreadcrumb())
                 } else {
                     state.breadcrumbs
                 }
