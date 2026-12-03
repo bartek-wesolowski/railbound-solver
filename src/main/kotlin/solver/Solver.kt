@@ -45,7 +45,10 @@ import java.util.EnumSet
 
 class Solver {
     fun findSolutions(level: Level): Set<Board> {
-        val statesToCheck = arrayListOf(level.initialState())
+        val initialState = level.initialState()
+        val routePruner = RoutePruner(level.board)
+        if (!routePruner.hasEnoughTrack(initialState)) return emptySet()
+        val statesToCheck = arrayListOf(initialState)
         val firstMoves = ArrayList<PartialSolverState>()
         val nextMoves = ArrayList<PartialSolverState>()
         val solutions = mutableSetOf<Board>()
@@ -57,7 +60,7 @@ class Solver {
                 }
                 continue
             }
-            state.addNextStates(level.board.hasToggleableForks, statesToCheck, firstMoves, nextMoves)
+            state.addNextStates(level.board.hasToggleableForks, statesToCheck, firstMoves, nextMoves, routePruner)
         }
         return solutions
     }
@@ -95,6 +98,7 @@ class Solver {
         statesToCheck: ArrayList<SolverState>,
         firstMoves: ArrayList<PartialSolverState>,
         nextMoves: ArrayList<PartialSolverState>,
+        routePruner: RoutePruner? = null,
     ) {
         val occupiedEnterTiles = if (enterTiles.isEmpty()) {
             enterTiles
@@ -110,6 +114,7 @@ class Solver {
             ),
             carIndex = 0,
             moves = firstMoves,
+            routePruner = routePruner,
         )
         var partialStates = firstMoves
         var updatedPartialStates = nextMoves
@@ -123,7 +128,7 @@ class Solver {
                 } else {
                     remainingCars.indexOf(car)
                 }
-                addMoves(partialState, adjustedCarIndex, updatedPartialStates)
+                addMoves(partialState, adjustedCarIndex, updatedPartialStates, routePruner)
             }
             partialStates.clear()
             val previousMoves = partialStates
@@ -135,6 +140,7 @@ class Solver {
         val nextBreadcrumbs = if (hasToggleableForks) breadcrumbs.adding(createBreadcrumb()) else breadcrumbs
         for (partialState in partialStates) {
             val state = partialState.state
+            if (state.tracks != tracks && routePruner?.hasEnoughTrack(state) == false) continue
             val actions = partialState.actions
             val getInProgress = state.getInProgress.update(actions)
             val toggledColors = state.toggledColors.withUpdatedToggledColors(actions)
@@ -235,6 +241,7 @@ class Solver {
         partialState: PartialSolverState,
         carIndex: Int,
         moves: ArrayList<PartialSolverState>,
+        routePruner: RoutePruner?,
     ) {
         val state = partialState.state
         val car = state.activeCars[carIndex]
@@ -243,13 +250,16 @@ class Solver {
         val destination = tile.getNextPosition(car, state.board.tunnelExits, state.getInProgress[car.number])
         val (row, column, direction) = destination
         if (row !in 0 until state.board.rows || column !in 0 until state.board.columns) return
-        if (car.position != destination && state.carBreadcrumbs.contains(car.number, destination)) return
+        val changesPosition = car.position != destination
+        if (changesPosition && state.carBreadcrumbs.contains(car.number, destination)) return
 
         val newTile = state.board[row, column]
         if (newTile is Obstacle || newTile is Platform) return
         if (newTile is EndingTrack) {
             // A car disappears as soon as it finishes, so it cannot collide this tick.
-            if (direction in newTile.incomingDirections && state.expectedCar == car.number) {
+            if (direction in newTile.incomingDirections && state.expectedCar == car.number &&
+                routePruner?.canFinishCar(car.number, state.board) != false
+            ) {
                 moves.add(
                     partialState.copy(
                         state = state.copy(
@@ -263,6 +273,9 @@ class Solver {
         }
 
         val waitsAtBarrier = newTile is Barrier && !newTile.open
+        if (changesPosition && !waitsAtBarrier &&
+            routePruner?.canMoveTo(car.number, destination, state.board) == false
+        ) return
         val finalPosition = if (waitsAtBarrier) car.position else destination
         if (carIndex > 0 && hasCollision(state.activeCars, carIndex, car, finalPosition)) return
         if (waitsAtBarrier) {
