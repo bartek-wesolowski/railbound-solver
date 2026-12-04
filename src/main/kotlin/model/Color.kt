@@ -7,4 +7,5 @@ enum class Color(val color: Long) {
     PURPLE(0xFFB6548A),
     ORANGE(0xFFE5B01F),
     LIGHT_BLUE(0xFF3FACD8),
+    BLUE(0xFF157F8B),
 }

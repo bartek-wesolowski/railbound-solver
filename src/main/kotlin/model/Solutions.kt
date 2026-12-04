@@ -2829,10 +2829,18 @@ object Solutions {
                 row(Empty, Empty, FixedVerticalTrack, Empty, Empty, Empty)
             },
         )
+        val level7_3 = setOf(
+            buildBoard {
+                row(Empty, FixedHorizontalTrack, HorizontalTrack, HorizontalTrack, HorizontalToggle(Color.BLUE))
+                row(Empty, Empty, Empty, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, HorizontalTrack, HorizontalBarrier(Color.BLUE, false), EndingTrack)
+            },
+        )
 
         val solutions = mapOf(
             "7-1" to level7_1,
             "7-2" to level7_2,
+            "7-3" to level7_3,
         )
     }
 
