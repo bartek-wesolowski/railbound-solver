@@ -2265,10 +2265,32 @@ object Levels {
         ).associateBy { it.name }
     }
 
+    object World7 {
+        val level7_1 = Level(
+            name = "7-1",
+            board = buildBoard(requireFixed = true) {
+                row(Empty, Empty, Empty, Empty, Empty)
+                row(FixedHorizontalTrack, Empty, Empty, FixedHorizontalTrack, EndingTrack)
+                row(Empty, Empty, Empty, Empty, Empty)
+            },
+            carColor = BLUE,
+            cars = Cars(
+                Car(0, CarPosition(1, 3, LEFT), isTrolley = true),
+                Car(1, CarPosition(1, 0, RIGHT)),
+            ),
+            tracks = 3,
+        )
+
+        val levels = listOf(
+            level7_1,
+        ).associateBy { it.name }
+    }
+
     val levels = World1.levels +
             World2.levels +
             World3.levels +
             World4.levels +
             World5.levels +
-            World6.levels
+            World6.levels +
+            World7.levels
 }

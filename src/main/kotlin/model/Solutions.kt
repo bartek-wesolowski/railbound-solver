@@ -2779,10 +2779,50 @@ object Solutions {
         )
     }
 
+    object World7 {
+        val level7_1 = setOf(
+            buildBoard {
+                row(Empty, Empty, VerticalTrack, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, UpRightLeftFork, FixedHorizontalTrack, EndingTrack)
+                row(Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, Empty, DownRightTurn, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, UpRightLeftFork, FixedHorizontalTrack, EndingTrack)
+                row(Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, Empty, DownLeftTurn, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, UpRightLeftFork, FixedHorizontalTrack, EndingTrack)
+                row(Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, Empty, Empty, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, DownRightLeftFork, FixedHorizontalTrack, EndingTrack)
+                row(Empty, Empty, VerticalTrack, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, Empty, Empty, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, DownRightLeftFork, FixedHorizontalTrack, EndingTrack)
+                row(Empty, Empty, UpRightTurn, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, Empty, Empty, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, DownRightLeftFork, FixedHorizontalTrack, EndingTrack)
+                row(Empty, Empty, UpLeftTurn, Empty, Empty)
+            },
+        )
+
+        val solutions = mapOf(
+            "7-1" to level7_1,
+        )
+    }
+
     val solutions = World1.solutions +
             World2.solutions +
             World3.solutions +
             World4.solutions +
             World5.solutions +
-            World6.solutions
+            World6.solutions +
+            World7.solutions
 }

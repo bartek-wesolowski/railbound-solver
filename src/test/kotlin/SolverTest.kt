@@ -85,6 +85,13 @@ class SolverTest {
         }
     }
 
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getWorld7LevelNames")
+    fun world7(levelName: String) = assertEquals(
+        Solutions.World7.solutions.getValue(levelName),
+        solver.findSolutions(Levels.World7.levels.getValue(levelName))
+    )
+
     private companion object {
         @JvmStatic
         fun getWorld1LevelNames(): Stream<Arguments> {
@@ -114,6 +121,11 @@ class SolverTest {
         @JvmStatic
         fun getWorld6LevelNames(): Stream<Arguments> {
             return Solutions.World6.solutions.keys.stream().map { Arguments.of(it) }
+        }
+
+        @JvmStatic
+        fun getWorld7LevelNames(): Stream<Arguments> {
+            return Solutions.World7.solutions.keys.stream().map { Arguments.of(it) }
         }
     }
 }
