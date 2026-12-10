@@ -2921,6 +2921,128 @@ object Solutions {
                 row(Empty, UpRightTurn, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
             },
         )
+        val level7_5 = setOf(
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, DownRightTurn, HorizontalTrack, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), UpLeftRightFork, HorizontalTrack, DownLeftTurn, DownRightTurn, DownLeftTurn)
+                row(Empty, Empty, Empty, Empty, VerticalToggle(LIGHT_BLUE), VerticalTrack, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), HorizontalTrack, UpRightLeftFork, UpLeftRightFork, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, DownRightTurn, HorizontalTrack, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), UpLeftDownFork, DownRightTurn, DownLeftTurn, DownRightTurn, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), VerticalTrack, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpRightLeftFork, UpLeftRightFork, UpLeftTurn, Empty, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, DownRightTurn, HorizontalTrack, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), UpLeftDownFork, DownRightTurn, DownRightLeftFork, DownLeftRightFork, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), VerticalTrack, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, UpRightTurn, UpLeftTurn, Empty, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownRightLeftFork, DownRightLeftFork, UpLeftRightFork, DownLeftRightFork, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, UpRightTurn, DownLeftTurn, VerticalTrack, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, UpRightTurn, UpLeftTurn, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownRightLeftFork, DownRightLeftFork, UpLeftRightFork, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, UpRightTurn, DownLeftTurn, VerticalTrack, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, UpRightTurn, UpLeftTurn, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownLeftTurn, DownRightTurn, UpLeftRightFork, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), DownLeftUpFork,
+                    UpRightDownFork, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, UpRightTurn, UpLeftTurn, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, DownRightTurn, HorizontalTrack, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), UpLeftDownFork, DownRightTurn, HorizontalTrack, DownLeftRightFork, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, UpRightTurn, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, DownRightTurn, HorizontalTrack, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), UpLeftDownFork, DownRightTurn, HorizontalTrack, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, UpRightTurn, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownRightLeftFork, DownRightLeftFork, UpLeftRightFork, DownLeftRightFork, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, UpRightTurn, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), HorizontalTrack, DownRightLeftFork, UpLeftRightFork, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, Empty, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), DownLeftTurn, UpRightDownFork, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, UpRightTurn, UpLeftTurn, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownRightLeftFork, DownRightLeftFork, UpLeftRightFork, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, UpRightTurn, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, Empty, Empty, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), HorizontalTrack, DownRightLeftFork, UpLeftRightFork, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, Empty, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), DownRightLeftFork, UpLeftTurn, DownRightTurn, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, UpRightTurn, HorizontalTrack, UpLeftTurn, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), HorizontalTrack, DownRightLeftFork, UpLeftRightFork, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, Empty, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), DownRightLeftFork, UpLeftTurn, Empty, VerticalTrack, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, UpRightTurn, HorizontalTrack, HorizontalTrack, UpLeftTurn, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownRightLeftFork, DownRightLeftFork, UpLeftRightFork, DownLeftRightFork, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, VerticalTrack, DownRightTurn, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, UpRightTurn, UpLeftTurn, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownRightLeftFork, DownRightLeftFork, UpLeftRightFork, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, VerticalTrack, DownRightTurn, UpLeftTurn, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, UpRightTurn, UpLeftTurn, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownRightLeftFork, DownRightLeftFork, UpLeftRightFork, DownLeftRightFork, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, VerticalTrack, Empty, VerticalTrack, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, UpRightTurn, HorizontalTrack, UpLeftTurn, Empty)
+            },
+            buildBoard {
+                row(Empty, FixedDownRightTurn, FixedDownLeftTurn, Empty, Empty, DownRightTurn, FixedHorizontalTrack, EndingTrack)
+                row(FixedHorizontalTrack, FixedUpRightLeftFork, UpLeftRightToggleableFork(LIGHT_BLUE), DownRightLeftFork, DownRightLeftFork, UpLeftRightFork, HorizontalTrack, DownLeftTurn)
+                row(Empty, Empty, Empty, VerticalTrack, VerticalToggle(LIGHT_BLUE), Empty, VerticalToggle(ORANGE), FixedVerticalTrack)
+                row(FixedHorizontalTrack, FixedDownRightLeftFork, DownLeftRightToggleableFork(ORANGE), UpLeftTurn, VerticalTrack, Empty, VerticalTrack, Empty)
+                row(Empty, FixedUpRightTurn, FixedUpLeftTurn, Empty, UpRightTurn, HorizontalTrack, UpLeftTurn, Empty)
+            },
+        )
 
         val solutions = mapOf(
             "7-1" to level7_1,
@@ -2931,6 +3053,7 @@ object Solutions {
             "7-4" to level7_4,
             "7-4A" to level7_4A,
             "7-4B" to level7_4B,
+            "7-5" to level7_5,
         )
     }
 
