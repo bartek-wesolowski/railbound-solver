@@ -2891,6 +2891,36 @@ object Solutions {
                 row(Empty, FixedVerticalTrack, Empty, FixedVerticalTrack, Empty, Empty, Empty)
             },
         )
+        val level7_4B = setOf(
+            buildBoard {
+                row(Empty, DownRightTurn, DownLeftRightFork, DownLeftTurn, Empty)
+                row(FixedHorizontalTrack, DownLeftUpFork, VerticalTrack, UpRightTurn, FixedHorizontalTrack)
+                row(Empty, DownRightUpSelfToggleableFork, UpLeftTurn, Empty, Empty)
+                row(Empty, FixedVerticalTrack, Obstacle, Empty, Empty)
+                row(Empty, UpRightTurn, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+            },
+            buildBoard {
+                row(Empty, DownRightTurn, HorizontalTrack, DownLeftTurn, Empty)
+                row(FixedHorizontalTrack, DownLeftUpFork, Empty, UpRightDownFork, FixedHorizontalTrack)
+                row(Empty, DownRightUpSelfToggleableFork, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, FixedVerticalTrack, Obstacle, Empty, Empty)
+                row(Empty, UpRightTurn, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+            },
+            buildBoard {
+                row(Empty, DownRightTurn, DownLeftTurn, Empty, Empty)
+                row(FixedHorizontalTrack, DownLeftUpFork, UpRightDownFork, HorizontalTrack, FixedHorizontalTrack)
+                row(Empty, DownRightUpSelfToggleableFork, UpLeftTurn, Empty, Empty)
+                row(Empty, FixedVerticalTrack, Obstacle, Empty, Empty)
+                row(Empty, UpRightTurn, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+            },
+            buildBoard {
+                row(Empty, DownRightTurn, DownLeftTurn, Empty, Empty)
+                row(FixedHorizontalTrack, DownLeftUpFork, UpRightTurn, DownLeftRightFork, FixedHorizontalTrack)
+                row(Empty, DownRightUpSelfToggleableFork, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, FixedVerticalTrack, Obstacle, Empty, Empty)
+                row(Empty, UpRightTurn, HorizontalTrack, FixedHorizontalTrack, EndingTrack)
+            },
+        )
 
         val solutions = mapOf(
             "7-1" to level7_1,
@@ -2900,6 +2930,7 @@ object Solutions {
             "7-3B" to level7_3B,
             "7-4" to level7_4,
             "7-4A" to level7_4A,
+            "7-4B" to level7_4B,
         )
     }
 
