@@ -2326,12 +2326,30 @@ object Levels {
             ),
             tracks = 11,
         )
+        val level7_3B = Level(
+            name = "7-3B",
+            board = buildBoard(requireFixed = true) {
+                row(FixedVerticalTrack, Empty, Empty, Empty, FixedVerticalTrack, Empty)
+                row(Empty, Empty, Empty, Empty, Empty, Empty)
+                row(Empty, Empty, VerticalBarrier(Color.BLUE, false), Empty, Empty, Empty)
+                row(DownRightToggle(Color.BLUE), Empty, Empty, Obstacle, Obstacle, Obstacle)
+                row(Empty, Empty, Empty, FixedHorizontalTrack, HorizontalBarrier(Color.BLUE, true), EndingTrack)
+            },
+            carColor = BLUE,
+            cars = Cars(
+                Car(0, CarPosition(4, 3, LEFT), isTrolley = true),
+                Car(1, CarPosition(0, 4, DOWN)),
+                Car(2, CarPosition(0, 0, DOWN)),
+            ),
+            tracks = 13,
+        )
 
         val levels = listOf(
             level7_1,
             level7_2,
             level7_3,
             level7_3A,
+            level7_3B,
         ).associateBy { it.name }
     }
 

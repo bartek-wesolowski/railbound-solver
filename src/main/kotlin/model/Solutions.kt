@@ -2852,12 +2852,29 @@ object Solutions {
                 row(UpRightTurn, HorizontalTrack, UpLeftRightFork, FixedHorizontalTrack)
             },
         )
+        val level7_3B = setOf(
+            buildBoard {
+                row(FixedVerticalTrack, DownRightTurn, DownLeftTurn, Empty, FixedVerticalTrack, Empty)
+                row(UpRightTurn, UpLeftTurn, DownRightUpFork, HorizontalTrack, UpLeftTurn, Empty)
+                row(Empty, Empty, VerticalBarrier(Color.BLUE, false), Empty, Empty, Empty)
+                row(DownRightToggle(Color.BLUE), DownLeftRightFork, DownLeftUpFork, Obstacle, Obstacle, Obstacle)
+                row(UpRightTurn, UpLeftTurn, UpRightTurn, FixedHorizontalTrack, HorizontalBarrier(Color.BLUE, true), EndingTrack)
+            },
+            buildBoard {
+                row(FixedVerticalTrack, DownRightTurn, HorizontalTrack, DownLeftTurn, FixedVerticalTrack, Empty)
+                row(UpRightTurn, UpLeftTurn, DownRightTurn, UpLeftRightFork, UpLeftTurn, Empty)
+                row(Empty, Empty, VerticalBarrier(Color.BLUE, false), Empty, Empty, Empty)
+                row(DownRightToggle(Color.BLUE), DownLeftRightFork, DownLeftUpFork, Obstacle, Obstacle, Obstacle)
+                row(UpRightTurn, UpLeftTurn, UpRightTurn, FixedHorizontalTrack, HorizontalBarrier(Color.BLUE, true), EndingTrack)
+            },
+        )
 
         val solutions = mapOf(
             "7-1" to level7_1,
             "7-2" to level7_2,
             "7-3" to level7_3,
             "7-3A" to level7_3A,
+            "7-3B" to level7_3B,
         )
     }
 
