@@ -2343,6 +2343,22 @@ object Levels {
             ),
             tracks = 13,
         )
+        val level7_4 = Level(
+            name = "7-4",
+            board = buildBoard(requireFixed = true) {
+                row(Empty, Empty, Empty, Empty, Empty, Empty, Empty)
+                row(FixedHorizontalTrack, FixedHorizontalTrack, FixedHorizontalTrack, DownLeftUpToggleableFork(LIGHT_BLUE), Empty, Empty, EndingTrack)
+                row(Empty, Empty, Empty, Empty, Empty, Empty, Empty)
+                row(FixedHorizontalTrack, Empty, HorizontalToggle(LIGHT_BLUE), Empty, Empty, Empty, Empty)
+            },
+            carColor = BLUE,
+            cars = Cars(
+                Car(0, CarPosition(3, 0, RIGHT), isTrolley = true),
+                Car(1, CarPosition(1, 0, RIGHT)),
+                Car(2, CarPosition(1, 2, RIGHT)),
+            ),
+            tracks = 9,
+        )
 
         val levels = listOf(
             level7_1,
@@ -2350,6 +2366,7 @@ object Levels {
             level7_3,
             level7_3A,
             level7_3B,
+            level7_4,
         ).associateBy { it.name }
     }
 

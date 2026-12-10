@@ -2868,6 +2868,20 @@ object Solutions {
                 row(UpRightTurn, UpLeftTurn, UpRightTurn, FixedHorizontalTrack, HorizontalBarrier(Color.BLUE, true), EndingTrack)
             },
         )
+        val level7_4 = setOf(
+            buildBoard {
+                row(Empty, Empty, Empty, DownRightTurn, DownLeftTurn, Empty, Empty)
+                row(FixedHorizontalTrack, FixedHorizontalTrack, FixedHorizontalTrack, DownLeftUpToggleableFork(LIGHT_BLUE), UpRightTurn, HorizontalTrack, EndingTrack)
+                row(Empty, Empty, Empty, UpRightDownFork, DownLeftTurn, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, HorizontalToggle(LIGHT_BLUE), UpRightTurn, UpLeftTurn, Empty, Empty)
+            },
+            buildBoard {
+                row(Empty, Empty, Empty, DownRightTurn, HorizontalTrack, DownLeftTurn, Empty)
+                row(FixedHorizontalTrack, FixedHorizontalTrack, FixedHorizontalTrack, DownLeftUpToggleableFork(LIGHT_BLUE), Empty, UpRightTurn, EndingTrack)
+                row(Empty, Empty, Empty, UpRightDownFork, DownLeftTurn, Empty, Empty)
+                row(FixedHorizontalTrack, HorizontalTrack, HorizontalToggle(LIGHT_BLUE), UpRightTurn, UpLeftTurn, Empty, Empty)
+            },
+        )
 
         val solutions = mapOf(
             "7-1" to level7_1,
@@ -2875,6 +2889,7 @@ object Solutions {
             "7-3" to level7_3,
             "7-3A" to level7_3A,
             "7-3B" to level7_3B,
+            "7-4" to level7_4,
         )
     }
 
