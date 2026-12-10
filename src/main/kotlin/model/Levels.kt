@@ -2410,6 +2410,28 @@ object Levels {
             ),
             tracks = 13,
         )
+        val level7_5A = Level(
+            name = "7-5A",
+            board = buildBoard(requireFixed = true) {
+                row(Empty, Empty, Empty, Empty, Empty, Empty, Empty, Empty)
+                row(Empty, FixedDownRightTurn, UpRightLeftToggleableFork(LIGHT_BLUE), FixedHorizontalTrack, FixedDownRightLeftFork, FixedDownLeftTurn, Empty, Empty)
+                row(Empty, FixedVerticalTrack, Empty, Empty, Empty, DownRightUpToggleableFork(LIGHT_BLUE), Empty, Empty)
+                row(Empty, FixedVerticalTrack, Empty, FixedHorizontalTrack, Empty, FixedVerticalTrack, Empty, Empty)
+                row(Empty, UpLeftDownToggleableFork(LIGHT_BLUE), Empty, Empty, Empty, FixedDownLeftUpFork, Empty, EndingTrack)
+                row(Empty, FixedUpRightTurn, FixedUpLeftRightFork, FixedHorizontalTrack, DownLeftRightToggleableFork(LIGHT_BLUE), FixedUpLeftTurn, Empty, Empty)
+                row(Empty, Empty, Empty, Empty, Empty, Empty, Empty, Empty)
+                row(Empty, Empty, FixedHorizontalTrack, Empty, Empty, Empty, HorizontalToggle(LIGHT_BLUE), Empty)
+            },
+            carColor = BLUE,
+            cars = Cars(
+                Car(-3, CarPosition(1, 3, RIGHT), isTrolley = true),
+                Car(-2, CarPosition(3, 1, UP), isTrolley = true),
+                Car(-1, CarPosition(3, 5, DOWN), isTrolley = true),
+                Car(0, CarPosition(7, 2, RIGHT), isTrolley = true),
+                Car(1, CarPosition(3, 3, RIGHT)),
+            ),
+            tracks = 15,
+        )
 
         val levels = listOf(
             level7_1,
@@ -2421,6 +2443,7 @@ object Levels {
             level7_4A,
             level7_4B,
             level7_5,
+            level7_5A,
         ).associateBy { it.name }
     }
 
